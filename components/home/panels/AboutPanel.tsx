@@ -37,7 +37,7 @@ export function AboutPanel() {
           {interests.map((i) => (
             <li key={i.name} className="bg-ink p-4">
               <p className="text-body font-medium text-fg">{i.name}</p>
-              <p className="meta mt-1">{i.detail}</p>
+              {i.detail ? <p className="meta mt-1">{i.detail}</p> : null}
             </li>
           ))}
         </ul>

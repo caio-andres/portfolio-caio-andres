@@ -5,7 +5,7 @@ import { SITE_URL, person, socials } from "@/lib/site";
 
 export const SITE_TITLE = "Caio André (Caio Andres) · Engenheiro de Software";
 export const SITE_DESCRIPTION =
-  "Caio André, também conhecido como Caio Andres: engenheiro de software no Itaú Unibanco (Python, AWS, Terraform e GenAI), AWS Certified Developer – Associate e fundador do Servidor dos Programadores.";
+  "Caio André (Caio Andres): engenheiro de software no Itaú Unibanco, com foco em back-end, AWS e IA (Python, Go, Kafka, Terraform). 2x AWS Certified, criador de conteúdo sobre tecnologia e fundador do Servidor dos Programadores.";
 
 export const OG_IMAGE_ALT = "Caio André (Caio Andres), engenheiro de software no Itaú Unibanco";
 const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: OG_IMAGE_ALT };
@@ -42,7 +42,7 @@ export function personJsonLd() {
     address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
     alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
     knowsLanguage: ["pt-BR", "en"],
-    knowsAbout: ["Python", "AWS", "Terraform", "Serverless", "GenAI", "RAG", "Engenharia de Software"],
+    knowsAbout: ["Python", "Go", "SQL", "Kafka", "AWS", "Terraform", "System design", "Agentes de IA", "RAG", "Engenharia de Software"],
     hasCredential: certifications.map((c) => ({
       "@type": "EducationalOccupationalCredential",
       name: c.name,

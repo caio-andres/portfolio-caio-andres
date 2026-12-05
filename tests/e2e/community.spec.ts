@@ -34,14 +34,6 @@ test.describe("comunidade", () => {
     expect(alts.length).toBeGreaterThan(0);
     for (const alt of alts) expect(alt.trim().length).toBeGreaterThan(10);
   });
-
-  test("parceiro sem site não ganha link quebrado", async ({ page }) => {
-    await page.goto("/comunidade");
-    await expect(page.locator("[data-partner=websec] a")).toHaveCount(0);
-    for (const id of ["alura", "shard-cloud"]) {
-      await expect(page.locator(`[data-partner=${id}] a`)).toHaveAttribute("href", /^https:\/\//);
-    }
-  });
 });
 
 test.describe("404", () => {

@@ -22,8 +22,9 @@
   --color-faint: #8d8da9;
 
   --color-itau: #ec7000;
-  --color-alura: #1572e8;
-  --color-alura-text: #6aa5ff;
+  --color-youtube: #ff0033;
+  /* Texto vermelho sobre o painel: 6,5:1. */
+  --color-youtube-text: #ff6b78;
   --color-discord: #5865f2;
   --color-discord-text: #8c96ff;
   --color-online: #3ddc97;

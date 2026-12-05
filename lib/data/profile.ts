@@ -1,27 +1,26 @@
 // Quem é o Caio, em primeira pessoa. Textos curtos, concretos e sem pose.
-// Para editar o "agora", troque os itens e o `nowUpdatedAt`.
 
-export type HeroProp = { name: string; value: string };
+import type { SocialId } from "@/lib/site";
 
-/** Props exibidas no hero, como se o Caio fosse um componente. */
-export const heroProps: HeroProp[] = [
-  { name: "role", value: "Engenheiro de Software" },
-  { name: "at", value: "Itaú Unibanco" },
-  { name: "aka", value: "Caio Andres" },
-  { name: "from", value: "São Paulo, SP" },
-];
+/** Linha logo abaixo do nome, no hero. */
+export const heroRole = "Engenheiro de Software no Itaú Unibanco";
+
+/** Redes de conteúdo exibidas no hero. */
+export const creatorSocials: SocialId[] = ["youtube", "instagram", "tiktok"];
+
+export const heroFocus = ["Back-end", "System design", "AWS", "IA aplicada"];
 
 export const heroLead =
-  "Trabalho modernizando sistemas no Itaú: pego aplicação legada e levo pra AWS, de preferência sem ninguém perceber a troca. Fora do expediente, cuido do Servidor dos Programadores, uma comunidade com mais de 14 mil devs.";
-
-export const photoCaption = "eu e o setup. o monitor vertical é pra ler log, juro.";
+  "Tenho mais de 3 anos de experiência e hoje construo serviços de back-end na AWS para dados em larga escala. Meu dia a dia passa por Python, Go, SQL, Kafka e Terraform, e cada vez mais por agentes de IA com RAG. Fora do expediente, crio conteúdo sobre tecnologia e cuido do Servidor dos Programadores, uma comunidade com mais de 14 mil devs.";
 
 export type HeroCard = {
-  id: "sdp" | "itau" | "alura";
+  id: "sdp" | "itau" | "conteudo";
   org: string;
   title: string;
   detail: string;
   href?: string;
+  /** Ícones de redes exibidos no lugar da imagem de fundo. */
+  icons?: SocialId[];
   /** Classes completas (Tailwind só gera o que encontra escrito no código). */
   bgClass: string;
   accentClass: string;
@@ -43,62 +42,36 @@ export const heroCards: HeroCard[] = [
     id: "itau",
     org: "Itaú Unibanco",
     title: "Engenheiro de Software",
-    detail: "Cloud, serverless e GenAI",
+    detail: "Back-end na AWS para dados em larga escala",
     bgClass: "bg-[url(/img/itau/itau-bg.webp)]",
     accentClass: "text-itau",
     borderClass: "border-itau/40",
   },
   {
-    id: "alura",
-    org: "Alura",
-    title: "Embaixador Tech",
-    detail: "Alura Stars",
-    bgClass: "bg-[url(/img/alura/alura-bg.webp)]",
-    accentClass: "text-alura-text",
-    borderClass: "border-alura/50",
-  },
-];
-
-export type NowItem = { label: string; text: string };
-
-/** Mês da última atualização da seção "agora" (YYYY-MM). */
-export const nowUpdatedAt = "2026-11";
-
-export const now: NowItem[] = [
-  {
-    label: "no trabalho",
-    text: "Modernizando aplicações legadas para serverless no Itaú, com Lambda, ECS e Terraform.",
-  },
-  {
-    label: "estudando",
-    text: "Inglês para o IELTS Academic, que é em dezembro. Francês e mandarim também, só que sem pressa nenhuma.",
-  },
-  {
-    label: "construindo",
-    text: "Um simulador do IELTS com as quatro provas e nota por banda, porque eu precisava de um e não achei do jeito que queria.",
-  },
-  {
-    label: "na comunidade",
-    text: "Cuidando do Servidor dos Programadores e juntando gente para a próxima edição do MeetUp.",
-  },
-  {
-    label: "fora do teclado",
-    text: "Jiu-jitsu três vezes por semana e academia nos outros dias.",
+    id: "conteudo",
+    org: "YouTube, Instagram e TikTok",
+    title: "Criador de Conteúdo",
+    detail: "Tecnologia e carreira",
+    icons: ["youtube", "instagram", "tiktok"],
+    bgClass: "bg-linear-to-br from-youtube/35 via-panel-2 to-panel",
+    accentClass: "text-youtube-text",
+    borderClass: "border-youtube/40",
   },
 ];
 
 export const bio: string[] = [
   "Sou o Caio André, mas na internet quase todo mundo me conhece como Caio Andres. Sou engenheiro de software no Itaú Unibanco e estudei Ciência da Computação na São Judas.",
-  "Meu dia a dia é back-end e nuvem: Python, AWS, Terraform e bastante observabilidade. Antes do cargo atual, passei pelo Command Center do Itaú construindo fluxos de RAG com LLMs. Antes disso fiz um pouco de tudo: front-end de ERP, site em WordPress para agência e suporte de TI, que ensina muito sobre como sistemas quebram.",
-  "Também gosto de ensinar. Fundei o Servidor dos Programadores em 2023, organizo meetups presenciais em São Paulo, sou embaixador da Alura e gravo conteúdo de programação. Fora da tela tem jiu-jitsu, academia, livro de filosofia e mitologia, e dois idiomas novos que eu insisto em aprender ao mesmo tempo.",
+  "Meu foco é back-end, system design, DevOps e infraestrutura, com IA aplicada no meio: Python, Go, SQL, Kafka, AWS e Terraform. Antes do cargo atual, passei pelo Command Center do Itaú construindo fluxos de RAG com LLMs. Antes disso fiz um pouco de tudo: front-end de ERP, site em WordPress para agência e suporte de TI, que ensina muito sobre como sistemas quebram.",
+  "Também gosto de ensinar. Crio conteúdo sobre tecnologia no YouTube, no Instagram e no TikTok, fundei o Servidor dos Programadores em 2023 e organizo meetups presenciais em São Paulo. Fora da tela tem jiu-jitsu, musculação e o inglês e o holandês, que eu sigo estudando.",
 ];
 
 export type StackGroup = { area: string; items: string[] };
 
 export const stack: StackGroup[] = [
-  { area: "back-end", items: ["Python", "FastAPI", "Flask", "Node.js", "NestJS", "Go", "Java"] },
+  { area: "back-end", items: ["Python", "Go", "FastAPI", "Flask", "Node.js", "NestJS", "Java"] },
+  { area: "mensageria", items: ["Kafka"] },
   { area: "nuvem e infra", items: ["AWS Lambda", "API Gateway", "ECS", "RDS", "Athena", "SageMaker", "Terraform", "Docker", "GitHub Actions"] },
-  { area: "ia aplicada", items: ["RAG", "Agentes de IA", "LLMs", "Tree of Thoughts"] },
+  { area: "ia aplicada", items: ["Agentes de IA", "RAG", "LLMs", "Tree of Thoughts"] },
   { area: "dados", items: ["SQL", "PostgreSQL", "MongoDB", "Redis"] },
   { area: "front-end", items: ["TypeScript", "React", "Next.js"] },
   { area: "observabilidade", items: ["Datadog", "Logs e traces da JVM"] },
@@ -115,16 +88,14 @@ export type Language = { name: string; level: string };
 export const languages: Language[] = [
   { name: "Português", level: "nativo" },
   { name: "Inglês", level: "avançado (C1)" },
-  { name: "Francês", level: "estudando" },
-  { name: "Mandarim", level: "estudando. por enquanto, 你好 e paciência" },
+  { name: "Holandês", level: "estudando" },
 ];
 
-export type Interest = { name: string; detail: string };
+export type Interest = { name: string; detail?: string };
 
 export const interests: Interest[] = [
   { name: "Jiu-jitsu", detail: "três vezes por semana" },
-  { name: "Musculação", detail: "nos dias sem tatame" },
-  { name: "Filosofia e mitologia", detail: "leitura de cabeceira" },
-  { name: "Poesia", detail: "mais lendo do que escrevendo" },
-  { name: "Ensinar", detail: "comunidade, meetups e vídeo" },
+  { name: "Musculação" },
+  { name: "Criar conteúdo", detail: "YouTube, Instagram e TikTok" },
+  { name: "Ensinar", detail: "comunidade e meetups" },
 ];
