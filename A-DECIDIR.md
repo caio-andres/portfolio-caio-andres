@@ -21,7 +21,6 @@ Escrevi tudo em primeira pessoa, num tom sincero e leve. Revise com atenção, p
 - [x] **TikTok**: `@caio_andres` confirmado (é o perfil com "Engenheiro de Software @Itaú" na bio; o `@caio_andress` é outra conta).
 - [ ] **Data da Developer Associate**: não consegui ler a data de emissão no Credly (a API pública deu erro). Se quiser mostrar datas nas certificações, adicione o campo em `lib/data/certifications.ts`.
 - [ ] **Projetos que ficaram de fora** por falta de informação para descrever direito: Dev Builder, Rio Mini Games, Plataforma Carreira TI. Se quiser algum, mande 2 ou 3 linhas sobre ele e o link.
-- [ ] **Fotos do JFlux na Oracle**: o card do JFlux já aceita fotos (`photos` em `lib/data/projects.ts`). Falta colocar os originais em `assets/originals/jflux/` e rodar `npm run images:optimize`.
 - [ ] **Selo "disponível para conversas"** em cima da foto: deixar, trocar o texto ou tirar?
 
 ## 3. Escolhas que eu fiz (dá para reverter)

@@ -43,7 +43,12 @@ export const projects: Project[] = [
     tags: ["Java", "Python", "Agentes de IA", "Embeddings", "Tree of Thoughts", "OpenTelemetry"],
     links: [],
     note: "apresentado na Oracle, a convite do SouJava (out/2025)",
-    photos: [],
+    photos: [
+      { src: "/img/jflux/oracle-1.webp", alt: "O time do JFlux reunido na frente do telão com o slide \"IA que entende sua JVM\"" },
+      { src: "/img/jflux/oracle-3.webp", alt: "Foto em grupo com o público que assistiu à apresentação no auditório da Oracle" },
+      { src: "/img/jflux/oracle-4.webp", alt: "Integrante do time apresentando o JFlux ao microfone, na frente do telão" },
+      { src: "/img/jflux/oracle-2.webp", alt: "Integrante do time do JFlux em frente ao letreiro iluminado da Oracle" },
+    ],
     featured: true,
   },
   {

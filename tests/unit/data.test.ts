@@ -33,6 +33,7 @@ describe("imagens referenciadas existem em public/", () => {
   const images = [
     ...certifications.map((c) => c.image),
     ...meetups.flatMap((m) => [m.venueLogo, ...m.photos.map((p) => p.src)]),
+    ...projects.flatMap((p) => (p.photos ?? []).map((f) => f.src)),
     ...heroCards.flatMap((c) => c.bgClass.match(/url\((.+?)\)/)?.[1] ?? []),
     "/img/caio/caio.webp",
     "/img/brand/cat.webp",
@@ -45,8 +46,9 @@ describe("imagens referenciadas existem em public/", () => {
     expect(existsSync(publicFile(src)), `arquivo ausente: public${src}`).toBe(true);
   });
 
-  it("toda foto de meetup tem texto alternativo", () => {
+  it("toda foto de meetup e de projeto tem texto alternativo", () => {
     for (const m of meetups) for (const p of m.photos) expect(p.alt.length).toBeGreaterThan(15);
+    for (const p of projects) for (const f of p.photos ?? []) expect(f.alt.length).toBeGreaterThan(15);
   });
 });
 

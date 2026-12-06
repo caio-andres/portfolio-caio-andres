@@ -131,7 +131,7 @@ export function ProjectsGrid({ projects, stars }: { projects: Project[]; stars: 
       {rest.length > 0 ? (
         <ul className="mt-6 grid gap-px border border-line bg-line md:grid-cols-2">
           {rest.map((p) => (
-            <li key={p.id} data-project={p.id} className="flex flex-col bg-ink p-6">
+            <li key={p.id} data-project={p.id} className="flex flex-col bg-ink p-6 md:odd:last:col-span-2">
               <div className="flex items-start justify-between gap-4">
                 <h3 className="text-h3 font-semibold text-white">{p.name}</h3>
                 <Stars count={stars[p.id] ?? p.stars} />
