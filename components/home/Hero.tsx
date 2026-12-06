@@ -2,8 +2,10 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { TabLink } from "@/components/home/TabLink";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
-import { heroCards, heroLead, heroProps, photoCaption, type HeroCard } from "@/lib/data/profile";
-import { person } from "@/lib/site";
+import { ExternalLink } from "@/components/ui/ExternalLink";
+import { SocialIcon } from "@/components/ui/SocialIcon";
+import { creatorSocials, heroCards, heroFocus, heroLead, heroRole, type HeroCard } from "@/lib/data/profile";
+import { person, social } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /**
@@ -28,6 +30,13 @@ function CardBody({ card }: { card: HeroCard }) {
           texto em cima de texto fica ilegível. */}
       <span aria-hidden="true" className={cn("relative block h-24 bg-cover bg-center", card.bgClass)}>
         <span className="absolute inset-0 bg-gradient-to-t from-panel to-transparent to-70%" />
+        {card.icons ? (
+          <span className="absolute inset-0 flex items-center justify-center gap-6 text-white/85">
+            {card.icons.map((id) => (
+              <SocialIcon key={id} id={id} size={30} />
+            ))}
+          </span>
+        ) : null}
       </span>
       <span className="flex flex-1 flex-col gap-1 px-5 pt-3 pb-5">
         <span className={cn("font-mono text-meta", card.accentClass)}>{card.org}</span>
@@ -49,32 +58,24 @@ export function Hero() {
       <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_300px] md:gap-12 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0">
           <h1 id="hero-name" aria-label={person.name} className="text-display font-bold tracking-tight text-white">
-            <span aria-hidden="true" className="mr-1 font-mono font-normal text-faint">&lt;</span>
             <TypedName name={person.name} />
             <span aria-hidden="true" className="caret ml-1 inline-block w-[0.08em] translate-y-[0.08em] bg-blue-text align-baseline">
               &nbsp;
             </span>
           </h1>
 
-          {/* As props do "componente" Caio André. */}
-          <dl className="reveal-lines mt-4 space-y-1 pl-[0.9em] font-mono text-body sm:text-lead">
-            {heroProps.map((p) => (
-              <div key={p.name} className="flex">
-                <dt className="text-blue-text">{p.name}</dt>
-                <dd className="min-w-0 text-fg">
-                  <span className="text-faint" aria-hidden="true">=&quot;</span>
-                  <span className="sr-only">: </span>
-                  {p.value}
-                  <span className="text-faint" aria-hidden="true">&quot;</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p aria-hidden="true" className="mt-3 font-mono text-[2.75rem]/none text-faint">
-            /&gt;
-          </p>
+          <div className="reveal-lines mt-4">
+            <p className="text-h3 font-medium text-fg md:text-h2">{heroRole}</p>
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Áreas de foco">
+              {heroFocus.map((area) => (
+                <li key={area} className="tag text-fg">
+                  {area}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <p className="mt-8 max-w-[60ch] text-lead text-muted">{heroLead}</p>
+          <p className="mt-6 max-w-[60ch] text-lead text-muted">{heroLead}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <TabLink tab="projects" className="btn-primary">
@@ -83,9 +84,31 @@ export function Hero() {
             </TabLink>
             <CopyEmailButton email={person.email} />
           </div>
+
+          <div className="mt-8">
+            <p className="meta">crio conteúdo sobre tecnologia em</p>
+            <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2" aria-label="Redes de conteúdo">
+              {creatorSocials.map((id) => {
+                const s = social(id);
+                return (
+                  <li key={id}>
+                    <ExternalLink
+                      href={s.url}
+                      className="group inline-flex min-h-10 items-center gap-2 text-fg transition-colors hover:text-white"
+                      srHint={`(${s.label}, abre em nova aba)`}
+                    >
+                      <SocialIcon id={id} size={18} className="text-muted transition-colors group-hover:text-youtube-text" />
+                      <span className="text-small">{s.label}</span>
+                      <span className="font-mono text-meta text-faint">{s.handle}</span>
+                    </ExternalLink>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
 
-        <figure>
+        <div>
           <div className="relative border border-line">
             <img
               src="/img/caio/caio.webp"
@@ -101,8 +124,7 @@ export function Hero() {
               disponível para conversas
             </span>
           </div>
-          <figcaption className="meta mt-3">{photoCaption}</figcaption>
-        </figure>
+        </div>
       </div>
 
       <ul className="mt-14 grid gap-3 sm:grid-cols-3" aria-label="Onde estou">

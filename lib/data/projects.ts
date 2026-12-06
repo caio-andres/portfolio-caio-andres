@@ -25,6 +25,10 @@ export type Project = {
   stars?: number;
   note?: string;
   featured?: boolean;
+  /** Em construção: aparece com selo próprio. */
+  wip?: boolean;
+  /** Fotos (já otimizadas em public/img). */
+  photos?: { src: string; alt: string }[];
 };
 
 export const projects: Project[] = [
@@ -32,14 +36,32 @@ export const projects: Project[] = [
     id: "jflux",
     name: "JFlux",
     period: "ago/2025 – atual",
-    summary: "Observabilidade e performance para aplicações Java, com LLM no meio.",
+    summary: "Otimização contínua para a JVM, com agentes de IA no meio.",
     description:
-      "O JFlux lê logs e traces direto da JVM, encontra gargalos e sugere otimizações. A análise passa por um fluxo de LLM estruturado em Tree of Thoughts, que explora mais de uma hipótese de diagnóstico antes de sugerir uma otimização.",
+      "Nasceu num hackathon e virou projeto de time. O JFlux trabalha junto com a observabilidade que a aplicação já tem (Prometheus, Grafana, ELK, OpenTelemetry): lê logs e traces da JVM, encontra gargalos e sugere otimizações. A análise é uma pipeline que junta dados de runtime, embeddings e agentes de IA raciocinando em Tree of Thoughts, explorando mais de uma hipótese antes de sugerir uma mudança.",
     categories: ["ia"],
-    tags: ["Java", "Python", "LLM", "Tree of Thoughts", "Observabilidade"],
+    tags: ["Java", "Python", "Agentes de IA", "Embeddings", "Tree of Thoughts", "OpenTelemetry"],
     links: [],
-    note: "apresentado na Oracle",
+    note: "apresentado na Oracle, a convite do SouJava (out/2025)",
+    photos: [
+      { src: "/img/jflux/oracle-1.webp", alt: "O time do JFlux reunido na frente do telão com o slide \"IA que entende sua JVM\"" },
+      { src: "/img/jflux/oracle-3.webp", alt: "Foto em grupo com o público que assistiu à apresentação no auditório da Oracle" },
+      { src: "/img/jflux/oracle-4.webp", alt: "Integrante do time apresentando o JFlux ao microfone, na frente do telão" },
+      { src: "/img/jflux/oracle-2.webp", alt: "Integrante do time do JFlux em frente ao letreiro iluminado da Oracle" },
+    ],
     featured: true,
+  },
+  {
+    id: "saas-advocacia",
+    name: "SaaS para escritórios de advocacia",
+    period: "nov/2026 – atual",
+    summary: "Gestão de escritório com um assistente de IA que cita as fontes.",
+    description:
+      "Plataforma multi-escritório: clientes e processos, documentos com busca e assistente de IA (RAG com pgvector) que responde citando de onde tirou cada trecho, modelos de petição, acesso às contas de e-mail e Drive do escritório sem expor a senha, planos e cobrança, painel da plataforma e auditoria completa. Monorepo com uma API em Fastify e quatro fronts em Next.js, pensado para rodar em ECS Fargate na AWS.",
+    categories: ["ia", "nuvem", "web"],
+    tags: ["TypeScript", "Fastify", "Prisma", "PostgreSQL", "pgvector", "RAG", "Next.js", "AWS"],
+    links: [],
+    wip: true,
   },
   {
     id: "leetcode-challenge",
@@ -68,19 +90,6 @@ export const projects: Project[] = [
     stars: 0,
   },
   {
-    id: "sql-executor-agent",
-    name: "SQL Executor Agent",
-    period: "ago/2025",
-    summary: "Pergunta em português, resposta vinda do Athena.",
-    description:
-      "Chatbot serverless que recebe uma pergunta em linguagem natural, gera e valida o SQL, executa no Amazon Athena com cache em Redis e devolve a resposta explicada. Cada etapa é uma Lambda atrás de um API Gateway, com modelos menores nas etapas mais simples para gastar pouco.",
-    categories: ["ia", "nuvem", "open-source"],
-    tags: ["Python", "AWS Lambda", "API Gateway", "Athena", "Redis", "LLM"],
-    links: [{ kind: "codigo", url: "https://github.com/caio-andres/sql-executor-agent" }],
-    repo: "caio-andres/sql-executor-agent",
-    stars: 1,
-  },
-  {
     id: "youroadmaps",
     name: "YouRoadmaps",
     period: "dez/2024 – atual",
@@ -106,45 +115,6 @@ export const projects: Project[] = [
     ],
     repo: "caio-andres/simple-programming-language",
     stars: 10,
-  },
-  {
-    id: "selos-github",
-    name: "Selos do GitHub",
-    period: "open source",
-    summary: "Como conseguir cada conquista do GitHub, em português.",
-    description:
-      "Guia com todos os selos (achievements) do GitHub, o que cada um exige e os níveis de cada um.",
-    categories: ["open-source"],
-    tags: ["GitHub", "Markdown", "Documentação"],
-    links: [{ kind: "codigo", url: "https://github.com/caio-andres/selos-github" }],
-    repo: "caio-andres/selos-github",
-    stars: 8,
-  },
-  {
-    id: "enriquecimento-cnpj",
-    name: "Enriquecimento de CNPJ",
-    period: "open source",
-    summary: "Uma lista de CNPJs vira uma base completa de empresas.",
-    description:
-      "Automação em Python que consulta a API da ReceitaWS e gera um banco de dados e um CSV com os dados completos de cada empresa.",
-    categories: ["open-source"],
-    tags: ["Python", "API", "Automação"],
-    links: [{ kind: "codigo", url: "https://github.com/caio-andres/enriquecimento-cnpj" }],
-    repo: "caio-andres/enriquecimento-cnpj",
-    stars: 5,
-  },
-  {
-    id: "portfolio",
-    name: "Este site",
-    period: "2026",
-    summary: "Next.js 16, CSP com nonce e nenhum cookie.",
-    description:
-      "Código aberto. Os cabeçalhos de segurança, a política de conteúdo e a ausência de terceiros são verificados por testes automatizados a cada pull request.",
-    categories: ["web", "open-source"],
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Playwright"],
-    links: [{ kind: "codigo", url: "https://github.com/caio-andres/portfolio-caio-andres" }],
-    repo: "caio-andres/portfolio-caio-andres",
-    stars: 2,
   },
 ];
 

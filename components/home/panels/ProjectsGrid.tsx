@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Star } from "lucide-react";
 import { useState } from "react";
+import { MeetupGallery } from "@/components/community/MeetupGallery";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import {
   MIN_STARS_TO_SHOW,
@@ -119,23 +120,32 @@ export function ProjectsGrid({ projects, stars }: { projects: Project[]; stars: 
               </div>
             )}
           </dl>
+          {featured.photos && featured.photos.length > 0 ? (
+            <div className="border border-line md:col-span-2">
+              <MeetupGallery photos={featured.photos} label={`Fotos do ${featured.name}`} />
+            </div>
+          ) : null}
         </article>
       ) : null}
 
       {rest.length > 0 ? (
         <ul className="mt-6 grid gap-px border border-line bg-line md:grid-cols-2">
           {rest.map((p) => (
-            <li key={p.id} data-project={p.id} className="flex flex-col bg-ink p-6">
+            <li key={p.id} data-project={p.id} className="flex flex-col bg-ink p-6 md:odd:last:col-span-2">
               <div className="flex items-start justify-between gap-4">
                 <h3 className="text-h3 font-semibold text-white">{p.name}</h3>
                 <Stars count={stars[p.id] ?? p.stars} />
               </div>
-              <p className="meta mt-1">{p.period}</p>
+              <p className="meta mt-1">
+                {p.wip ? <span className="mr-2 border border-online/50 px-1.5 py-0.5 font-mono text-online">em construção</span> : null}
+                {p.period}
+              </p>
               <p className="mt-3 text-body text-fg">{p.summary}</p>
               <p className="mt-2 text-body text-muted">{p.description}</p>
               <div className="mt-auto space-y-4 pt-5">
                 <Tags tags={p.tags} />
                 <Links project={p} />
+                {p.links.length === 0 ? <p className="text-small text-faint">Código privado.</p> : null}
               </div>
             </li>
           ))}

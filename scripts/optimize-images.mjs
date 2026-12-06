@@ -36,7 +36,6 @@ const jobs = [
   { src: "sdp/community-bg.png", out: "img/sdp/community-bg.webp", width: 1600, height: 900 },
   { src: "sdp/community-bg.png", out: "img/sdp/community-bg-card.webp", width: 640, height: 360 },
   { src: "itau/itau-bg.jpg", out: "img/itau/itau-bg.webp", width: 640, height: 360 },
-  { src: "alura/alura.jpg", out: "img/alura/alura-bg.webp", width: 640, height: 260 },
 
   // Certificações (exibidas em ~96px; 2x para telas densas).
   { src: "certs/aws-developer-associate.png", out: "img/certs/aws-developer-associate.webp", width: 240, height: 240, fit: "contain", background: "#00000000" },
@@ -65,10 +64,12 @@ const jobs = [
   { src: "sdp/meetup/serena-set-2025/newhack.png", out: "img/sdp/venues/newhack.webp", width: 96, height: 96 },
   { src: "sdp/meetup/oracle-fev-2026/Oracle-Symbol.png", out: "img/sdp/venues/oracle.webp", width: 160, height: 96, fit: "contain", background: "#00000000" },
 
-  // Parceiros.
-  { src: "sdp/parceiros/alura.png", out: "img/sdp/partners/alura.webp", width: 128, height: 128 },
-  { src: "sdp/parceiros/shard_cloud.png", out: "img/sdp/partners/shard-cloud.webp", width: 128, height: 128, fit: "contain", background: "#00000000" },
-  { src: "sdp/parceiros/websec.png", out: "img/sdp/partners/websec.webp", width: 128, height: 128 },
+  // JFlux na Oracle (out/2025). Mesma moldura 3:2 da galeria; as verticais
+  // entram inteiras, com fundo da cor do painel, em vez de perder a pessoa no corte.
+  { src: "jflux/oracle-1.jpg", out: "img/jflux/oracle-1.webp", width: 960, height: 640, position: "attention" },
+  { src: "jflux/oracle-2.jpg", out: "img/jflux/oracle-2.webp", width: 960, height: 640, fit: "contain", background: "#16152b" },
+  { src: "jflux/oracle-3.jpg", out: "img/jflux/oracle-3.webp", width: 960, height: 640, position: "attention" },
+  { src: "jflux/oracle-4.jpg", out: "img/jflux/oracle-4.webp", width: 960, height: 640, fit: "contain", background: "#16152b" },
 ];
 
 for (const job of jobs) {

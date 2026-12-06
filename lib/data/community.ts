@@ -1,4 +1,4 @@
-// Servidor dos Programadores: números, meetups e parceiros.
+// Servidor dos Programadores: números e meetups.
 
 export const communityStats = [
   { value: "+14.500", label: "membros no Discord" },
@@ -62,37 +62,5 @@ export const meetups: Meetup[] = [
       { src: "/img/sdp/meetup/serena-set-2025/1758071342276.webp", alt: "Mesa de café montada para o 1º MeetUp" },
       { src: "/img/sdp/meetup/serena-set-2025/1758071336222.webp", alt: "Pulseira de participante do 1º MeetUp no pulso de um convidado" },
     ],
-  },
-];
-
-export type Partner = {
-  id: string;
-  name: string;
-  description: string;
-  logo: string;
-  /** Sem site confirmado = sem link (nunca link quebrado). */
-  url?: string;
-};
-
-export const partners: Partner[] = [
-  {
-    id: "alura",
-    name: "Alura",
-    description: "Escola online de tecnologia. Apoia a comunidade com conteúdo e ações para os membros.",
-    logo: "/img/sdp/partners/alura.webp",
-    url: "https://www.alura.com.br",
-  },
-  {
-    id: "shard-cloud",
-    name: "Shard Cloud",
-    description: "Hospedagem em nuvem para aplicações e bots, com infraestrutura escalável.",
-    logo: "/img/sdp/partners/shard-cloud.webp",
-    url: "https://shardcloud.app",
-  },
-  {
-    id: "websec",
-    name: "WebSec Brasil",
-    description: "Comunidade de segurança web e cibersegurança.",
-    logo: "/img/sdp/partners/websec.webp",
   },
 ];

@@ -18,12 +18,6 @@ export default async function OpengraphImage() {
   ]);
   const catSrc = `data:image/png;base64,${cat.toString("base64")}`;
 
-  const props: [string, string][] = [
-    ["role", "Engenheiro de Software"],
-    ["at", "Itaú Unibanco"],
-    ["aka", "Caio Andres"],
-  ];
-
   return new ImageResponse(
     (
       <div
@@ -46,25 +40,15 @@ export default async function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", alignItems: "baseline", fontFamily: "Space Grotesk", fontSize: 104, color: "#ffffff", letterSpacing: -3 }}>
-            <span style={{ color: "#8d8da9", fontFamily: "JetBrains Mono", fontSize: 88, marginRight: 12 }}>{"<"}</span>
-            Caio André
+          <div style={{ display: "flex", fontFamily: "Space Grotesk", fontSize: 112, color: "#ffffff", letterSpacing: -3 }}>Caio André</div>
+          <div style={{ display: "flex", fontFamily: "Space Grotesk", fontSize: 44, color: "#ececf4", marginTop: 12 }}>
+            Engenheiro de Software no Itaú Unibanco
           </div>
-          <div style={{ display: "flex", flexDirection: "column", marginLeft: 52, marginTop: 8, fontSize: 34 }}>
-            {props.map(([k, v]) => (
-              <div key={k} style={{ display: "flex" }}>
-                <span style={{ color: "#7aa7ff" }}>{k}</span>
-                <span style={{ color: "#8d8da9" }}>=&quot;</span>
-                <span>{v}</span>
-                <span style={{ color: "#8d8da9" }}>&quot;</span>
-              </div>
-            ))}
-          </div>
-          <div style={{ display: "flex", fontFamily: "Space Grotesk", fontSize: 88, color: "#8d8da9", marginTop: 4 }}>{"/>"}</div>
+          <div style={{ display: "flex", fontSize: 30, color: "#7aa7ff", marginTop: 20 }}>Back-end · System design · AWS · IA aplicada</div>
         </div>
 
         <div style={{ display: "flex", fontSize: 26, color: "#b0b0c8" }}>
-          AWS Certified Developer – Associate · fundador do Servidor dos Programadores
+          2x AWS Certified · criador de conteúdo · fundador do Servidor dos Programadores
         </div>
       </div>
     ),

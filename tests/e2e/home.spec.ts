@@ -2,10 +2,17 @@ import { expect, test } from "@playwright/test";
 import { openTab } from "./helpers";
 
 test.describe("hero", () => {
-  test("mostra o nome, o apelido e a foto", async ({ page }) => {
+  test("mostra o nome, o cargo, as redes de conteúdo e a foto", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Caio André" })).toBeVisible();
-    await expect(page.locator("section[aria-labelledby=hero-name] dl")).toContainText("Caio Andres");
+    const hero = page.locator("section[aria-labelledby=hero-name]");
+    await expect(hero).toContainText("Engenheiro de Software no Itaú Unibanco");
+    await expect(hero).not.toContainText("</");
+    const redes = hero.getByRole("list", { name: "Redes de conteúdo" }).getByRole("link");
+    await expect(redes).toHaveCount(3);
+    for (const href of await redes.evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""))) {
+      expect(href).toMatch(/^https:\/\/www\.(youtube|instagram|tiktok)\.com\//);
+    }
     const photo = page.locator('img[src="/img/caio/caio.webp"]');
     await expect(photo).toBeVisible();
     expect(await photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
@@ -116,8 +123,10 @@ test.describe("projetos", () => {
 
   test("estrela só aparece a partir de 5", async ({ page }) => {
     await openTab(page, "projects");
-    await expect(page.locator("[data-project=leetcode-challenge]")).toContainText("estrelas no GitHub");
-    await expect(page.locator("[data-project=portfolio]")).not.toContainText("estrelas no GitHub");
+    // Dentro do painel: durante o streaming o Next guarda uma cópia num <div hidden> fora dele.
+    const panel = page.locator("#panel-projects");
+    await expect(panel.locator("[data-project=leetcode-challenge]")).toContainText("estrelas no GitHub");
+    await expect(panel.locator("[data-project=ielts-trainer]")).not.toContainText("estrelas no GitHub");
   });
 });
 

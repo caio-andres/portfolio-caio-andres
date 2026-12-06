@@ -1,10 +1,10 @@
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiDiscord } from "react-icons/si";
 import { MeetupGallery } from "@/components/community/MeetupGallery";
 import { ExternalLink } from "@/components/ui/ExternalLink";
-import { communityFeatures, communityStats, meetups, partners } from "@/lib/data/community";
+import { communityFeatures, communityStats, meetups } from "@/lib/data/community";
 import { pageMetadata } from "@/lib/seo";
 import { DISCORD_INVITE } from "@/lib/site";
 
@@ -117,28 +117,6 @@ export default function ComunidadePage() {
             </article>
           ))}
         </div>
-      </section>
-
-      <section aria-labelledby="partners-title" className="mt-20">
-        <h2 id="partners-title" className="text-h2 font-bold text-white">
-          Parceiros
-        </h2>
-        <p className="mt-3 max-w-[60ch] text-body text-muted">Quem apoia a comunidade e ajuda a fazer os eventos acontecerem.</p>
-        <ul className="mt-6 grid gap-px border border-line bg-line md:grid-cols-3">
-          {partners.map((p) => (
-            <li key={p.id} data-partner={p.id} className="flex flex-col bg-ink p-6">
-              <img src={p.logo} alt="" width={128} height={128} loading="lazy" className="size-12 object-contain" />
-              <h3 className="mt-4 text-h3 font-semibold text-white">{p.name}</h3>
-              <p className="mt-2 text-body text-muted">{p.description}</p>
-              {p.url ? (
-                <ExternalLink href={p.url} className="link mt-auto inline-flex items-center gap-1 pt-4 font-mono text-small">
-                  {new URL(p.url).hostname.replace(/^www\./, "")}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </ExternalLink>
-              ) : null}
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section aria-labelledby="cta-title" className="mt-20 border border-discord/40 p-6 md:p-10">

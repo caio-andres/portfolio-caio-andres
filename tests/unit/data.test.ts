@@ -3,8 +3,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { certifications } from "@/lib/data/certifications";
 import { communityRoles, formatMonth, formatPeriod, jobs } from "@/lib/data/experience";
-import { meetups, partners } from "@/lib/data/community";
-import { heroCards, now, nowUpdatedAt } from "@/lib/data/profile";
+import { meetups } from "@/lib/data/community";
+import { heroCards } from "@/lib/data/profile";
 import { projects } from "@/lib/data/projects";
 import { socials } from "@/lib/site";
 
@@ -15,7 +15,6 @@ function collectUrls(): string[] {
     ...socials.map((s) => s.url),
     ...certifications.map((c) => c.verifyUrl),
     ...projects.flatMap((p) => p.links.map((l) => l.url)),
-    ...partners.flatMap((p) => (p.url ? [p.url] : [])),
     ...communityRoles.flatMap((r) => (r.external && r.href ? [r.href] : [])),
   ];
 }
@@ -34,8 +33,8 @@ describe("imagens referenciadas existem em public/", () => {
   const images = [
     ...certifications.map((c) => c.image),
     ...meetups.flatMap((m) => [m.venueLogo, ...m.photos.map((p) => p.src)]),
-    ...partners.map((p) => p.logo),
-    ...heroCards.map((c) => c.bgClass.match(/url\((.+?)\)/)?.[1] ?? "faltando"),
+    ...projects.flatMap((p) => (p.photos ?? []).map((f) => f.src)),
+    ...heroCards.flatMap((c) => c.bgClass.match(/url\((.+?)\)/)?.[1] ?? []),
     "/img/caio/caio.webp",
     "/img/brand/cat.webp",
     "/img/brand/icon-192.png",
@@ -47,8 +46,9 @@ describe("imagens referenciadas existem em public/", () => {
     expect(existsSync(publicFile(src)), `arquivo ausente: public${src}`).toBe(true);
   });
 
-  it("toda foto de meetup tem texto alternativo", () => {
+  it("toda foto de meetup e de projeto tem texto alternativo", () => {
     for (const m of meetups) for (const p of m.photos) expect(p.alt.length).toBeGreaterThan(15);
+    for (const p of projects) for (const f of p.photos ?? []) expect(f.alt.length).toBeGreaterThan(15);
   });
 });
 
@@ -59,7 +59,6 @@ describe("ids únicos", () => {
     ["comunidade", communityRoles.map((r) => r.id)],
     ["certificações", certifications.map((c) => c.id)],
     ["meetups", meetups.map((m) => m.id)],
-    ["parceiros", partners.map((p) => p.id)],
   ])("%s", (_, ids) => {
     expect(new Set(ids).size).toBe(ids.length);
   });
@@ -103,12 +102,5 @@ describe("projetos", () => {
       expect(p.repo).toMatch(/^[\w.-]+\/[\w.-]+$/);
       expect(typeof p.stars).toBe("number");
     }
-  });
-});
-
-describe("seção agora", () => {
-  it("tem ao menos 3 itens e data válida", () => {
-    expect(now.length).toBeGreaterThanOrEqual(3);
-    expect(nowUpdatedAt).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/);
   });
 });
