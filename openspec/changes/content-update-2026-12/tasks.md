@@ -1,7 +1,7 @@
 # Tarefas
 
 - [x] Hero sem sintaxe de código, com cargo, foco e redes de conteúdo
-- [x] Cartão "Criador de Conteúdo" no lugar da Alura
+- [x] Remover o cartão da Alura (o "Criador de Conteúdo" também saiu)
 - [x] Remover seção "agora"
 - [x] Revisar bio, stack, idiomas e interesses
 - [x] Remover Alura da experiência e parceiros da comunidade (dados, imagens e originais)

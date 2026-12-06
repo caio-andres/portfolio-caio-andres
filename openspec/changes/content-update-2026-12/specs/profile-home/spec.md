@@ -15,7 +15,7 @@ A página inicial SHALL exibir no hero o nome "Caio André", o cargo e a empresa
 - **THEN** o nome aparece completo, sem animação de digitação
 
 ### Requirement: Atalhos do hero para as frentes principais
-O hero SHALL exibir cartões para Servidor dos Programadores, Itaú Unibanco e Criador de Conteúdo. O cartão da comunidade MUST levar para `/comunidade`.
+O hero SHALL exibir cartões para Servidor dos Programadores e Itaú Unibanco. O cartão da comunidade MUST levar para `/comunidade`.
 
 #### Scenario: Cartão da comunidade
 - **WHEN** o visitante ativa o cartão "Servidor dos Programadores"

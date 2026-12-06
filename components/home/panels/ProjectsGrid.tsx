@@ -116,7 +116,7 @@ export function ProjectsGrid({ projects, stars }: { projects: Project[]; stars: 
             ) : (
               <div>
                 <dt className="meta">código</dt>
-                <dd className="mt-1 text-small text-muted">Ainda não é público.</dd>
+                <dd className="mt-1 text-small text-muted">Privado.</dd>
               </div>
             )}
           </dl>

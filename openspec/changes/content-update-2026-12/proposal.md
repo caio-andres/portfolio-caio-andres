@@ -7,11 +7,11 @@ O dono revisou a v2 no ar e pediu ajustes de conteúdo e tom: hero mais natural 
 ## O que muda
 
 - Hero: sai o `<Caio André role="..." />`; entra nome, cargo em texto corrido, áreas de foco e as redes de conteúdo (YouTube, Instagram, TikTok). Sai o apelido do hero (continua na bio e no SEO) e a legenda da foto.
-- Cartão da Alura no hero vira o cartão "Criador de Conteúdo".
+- Sai o cartão da Alura do hero (o "Criador de Conteúdo" que o substituiu também saiu, a pedido do dono; as redes ficam na linha do hero).
 - Sai a seção "O que eu ando fazendo".
 - Aba about: bio, stack (Go e Kafka), idiomas (inglês e holandês) e interesses revistos. Saem filosofia, mitologia, poesia, francês e mandarim.
 - Experiência: sai "Embaixador Tech · Alura Stars".
-- Projetos: saem SQL Executor Agent, Selos do GitHub, Enriquecimento de CNPJ e "Este site"; entra o SaaS para escritórios de advocacia (em construção, código privado, sem nome de cliente). O JFlux ganha descrição revista e espaço para as fotos da apresentação na Oracle.
+- Projetos: saem SQL Executor Agent, Selos do GitHub, Enriquecimento de CNPJ e "Este site"; entra o SaaS para escritórios de advocacia (em construção, código privado, sem nome de cliente). O JFlux ganha descrição revista e duas fotos da apresentação na Oracle (o time e o público); o código aparece como "Privado.".
 - `/comunidade`: sai a seção de parceiros.
 - Imagem de compartilhamento e descrição de SEO acompanham o novo hero.
 

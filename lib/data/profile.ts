@@ -14,13 +14,11 @@ export const heroLead =
   "Tenho mais de 3 anos de experiência e hoje construo serviços de back-end na AWS para dados em larga escala. Meu dia a dia passa por Python, Go, SQL, Kafka e Terraform, e cada vez mais por agentes de IA com RAG. Fora do expediente, crio conteúdo sobre tecnologia e cuido do Servidor dos Programadores, uma comunidade com mais de 14 mil devs.";
 
 export type HeroCard = {
-  id: "sdp" | "itau" | "conteudo";
+  id: "sdp" | "itau";
   org: string;
   title: string;
   detail: string;
   href?: string;
-  /** Ícones de redes exibidos no lugar da imagem de fundo. */
-  icons?: SocialId[];
   /** Classes completas (Tailwind só gera o que encontra escrito no código). */
   bgClass: string;
   accentClass: string;
@@ -46,16 +44,6 @@ export const heroCards: HeroCard[] = [
     bgClass: "bg-[url(/img/itau/itau-bg.webp)]",
     accentClass: "text-itau",
     borderClass: "border-itau/40",
-  },
-  {
-    id: "conteudo",
-    org: "YouTube, Instagram e TikTok",
-    title: "Criador de Conteúdo",
-    detail: "Tecnologia e carreira",
-    icons: ["youtube", "instagram", "tiktok"],
-    bgClass: "bg-linear-to-br from-youtube/35 via-panel-2 to-panel",
-    accentClass: "text-youtube-text",
-    borderClass: "border-youtube/40",
   },
 ];
 
