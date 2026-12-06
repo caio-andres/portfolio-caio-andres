@@ -123,8 +123,10 @@ test.describe("projetos", () => {
 
   test("estrela só aparece a partir de 5", async ({ page }) => {
     await openTab(page, "projects");
-    await expect(page.locator("[data-project=leetcode-challenge]")).toContainText("estrelas no GitHub");
-    await expect(page.locator("[data-project=ielts-trainer]")).not.toContainText("estrelas no GitHub");
+    // Dentro do painel: durante o streaming o Next guarda uma cópia num <div hidden> fora dele.
+    const panel = page.locator("#panel-projects");
+    await expect(panel.locator("[data-project=leetcode-challenge]")).toContainText("estrelas no GitHub");
+    await expect(panel.locator("[data-project=ielts-trainer]")).not.toContainText("estrelas no GitHub");
   });
 });
 
