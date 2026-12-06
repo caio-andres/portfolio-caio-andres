@@ -64,12 +64,9 @@ const jobs = [
   { src: "sdp/meetup/serena-set-2025/newhack.png", out: "img/sdp/venues/newhack.webp", width: 96, height: 96 },
   { src: "sdp/meetup/oracle-fev-2026/Oracle-Symbol.png", out: "img/sdp/venues/oracle.webp", width: 160, height: 96, fit: "contain", background: "#00000000" },
 
-  // JFlux na Oracle (out/2025). Mesma moldura 3:2 da galeria; as verticais
-  // entram inteiras, com fundo da cor do painel, em vez de perder a pessoa no corte.
+  // JFlux na Oracle (out/2025), na moldura 3:2 da galeria.
   { src: "jflux/oracle-1.jpg", out: "img/jflux/oracle-1.webp", width: 960, height: 640, position: "attention" },
-  { src: "jflux/oracle-2.jpg", out: "img/jflux/oracle-2.webp", width: 960, height: 640, fit: "contain", background: "#16152b" },
   { src: "jflux/oracle-3.jpg", out: "img/jflux/oracle-3.webp", width: 960, height: 640, position: "attention" },
-  { src: "jflux/oracle-4.jpg", out: "img/jflux/oracle-4.webp", width: 960, height: 640, fit: "contain", background: "#16152b" },
 ];
 
 for (const job of jobs) {

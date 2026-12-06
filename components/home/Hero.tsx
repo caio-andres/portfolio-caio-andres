@@ -30,13 +30,6 @@ function CardBody({ card }: { card: HeroCard }) {
           texto em cima de texto fica ilegível. */}
       <span aria-hidden="true" className={cn("relative block h-24 bg-cover bg-center", card.bgClass)}>
         <span className="absolute inset-0 bg-gradient-to-t from-panel to-transparent to-70%" />
-        {card.icons ? (
-          <span className="absolute inset-0 flex items-center justify-center gap-6 text-white/85">
-            {card.icons.map((id) => (
-              <SocialIcon key={id} id={id} size={30} />
-            ))}
-          </span>
-        ) : null}
       </span>
       <span className="flex flex-1 flex-col gap-1 px-5 pt-3 pb-5">
         <span className={cn("font-mono text-meta", card.accentClass)}>{card.org}</span>
@@ -127,7 +120,7 @@ export function Hero() {
         </div>
       </div>
 
-      <ul className="mt-14 grid gap-3 sm:grid-cols-3" aria-label="Onde estou">
+      <ul className="mt-14 grid gap-3 sm:grid-cols-2" aria-label="Onde estou">
         {heroCards.map((card) => (
           <li key={card.id}>
             {card.href ? (
